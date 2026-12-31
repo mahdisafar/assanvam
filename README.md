@@ -90,6 +90,8 @@ node --check .\public\portal.js
 
 ## اسناد و ساختار
 
+- [گزارش نهایی پروژه به فارسی](docs/assanvam-final-report-fa.pdf)
+- [نسخهٔ HTML قابل ویرایش گزارش](docs/assanvam-final-report-fa.html)
 - [docs/requirements.md](docs/requirements.md): محدوده، نقش‌ها و معیارهای پذیرش
 - [docs/design.md](docs/design.md): صفحه‌ها، نمودار وضعیت، معماری و ERD
 - [docs/api.md](docs/api.md): نقش، ورودی، پاسخ و اثر DB برای مسیرهای API

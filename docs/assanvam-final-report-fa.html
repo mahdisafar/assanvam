@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش نهایی پروژه آسان‌وام</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url('../public/assets/Vazirmatn-Regular.ttf') format('truetype');font-weight:400;font-style:normal}
+@font-face{font-family:Vazirmatn;src:url('../public/assets/Vazirmatn-Bold.ttf') format('truetype');font-weight:700;font-style:normal}
+:root{--navy:#16334c;--teal:#148b96;--gold:#d9a638;--ink:#1f3040;--muted:#64788a;--line:#dce5ea;--pale:#f1f6f8;--red:#b34a4a;--green:#39836d}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#e8eef2;color:var(--ink);font-family:Vazirmatn,sans-serif;font-size:9.4pt;line-height:1.65}
+@page{size:A4;margin:0}
+.page{position:relative;width:210mm;height:297mm;margin:0 auto 5mm;padding:16mm 16mm 15mm;background:#fff;page-break-after:always;break-after:page;overflow:hidden}
+.page:last-child{page-break-after:auto;break-after:auto}
+.running{height:7mm;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:7.4pt;border-bottom:1px solid var(--line);padding-bottom:2mm}
+.brand{font-weight:700;color:var(--navy)}
+.body{padding-top:5mm;padding-bottom:10mm}
+.footer{position:absolute;bottom:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;color:#788b99;font-size:7pt;border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3,p{margin-top:0} h1{font-size:22pt;line-height:1.4;color:var(--navy);margin-bottom:4mm} h2{font-size:15pt;color:var(--navy);margin:0 0 3mm} h3{font-size:10.5pt;color:var(--teal);margin:0 0 1.5mm}
+p{margin-bottom:2mm} .small{font-size:8pt;color:var(--muted)} .tiny{font-size:7.2pt;color:var(--muted)} .lead{font-size:12pt;line-height:1.9;color:#38556b}
+.eyebrow{font-size:9pt;color:var(--teal);font-weight:700;letter-spacing:.2px;margin-bottom:2mm}
+.rule{height:1px;background:var(--line);margin:3mm 0}
+.card{border:1px solid var(--line);border-radius:3mm;padding:3mm;background:#fff}
+.soft{background:var(--pale);border-color:transparent}
+.gold{border-right:2mm solid var(--gold);background:#fbf6e8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:3mm 0}
+.stat{border-radius:2.5mm;background:var(--navy);color:#fff;padding:3mm;text-align:center}
+.stat b{display:block;font-size:14pt;color:#f4c85d}.stat span{font-size:7.5pt}
+table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:7.8pt;line-height:1.5}
+th{background:var(--navy);color:#fff;font-weight:700;text-align:right;padding:1.6mm 2mm}
+td{padding:1.4mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fafb}
+.tag{display:inline-block;border-radius:12mm;background:#eaf5f5;color:#126a72;padding:.5mm 2mm;font-size:7.2pt;font-weight:700}
+.tag.goldtag{background:#fff2cd;color:#815f17}.tag.greentag{background:#e5f3ed;color:#2d6c59}.tag.redtag{background:#fae9e9;color:#9a3d3d}
+.latin{direction:ltr;unicode-bidi:embed;font-family:Consolas,monospace;font-size:8pt}
+.pillrow{display:flex;flex-wrap:wrap;gap:1.5mm;margin:1.5mm 0}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:1.2mm;margin:4mm 0}
+.node{flex:1;border:1px solid #cbd9df;border-radius:2.2mm;padding:2mm 1.5mm;text-align:center;background:#f7fafb;font-size:7.3pt}
+.node strong{display:block;color:var(--navy);font-size:8pt}.arrow{align-self:center;color:var(--gold);font-weight:700;font-size:13pt}
+.branch{border-right:1.3mm solid var(--teal);padding:2.3mm 3mm;margin:2mm 0;background:#f2f8f8;border-radius:2mm}
+.arch{display:grid;grid-template-columns:1fr 12mm 1fr 12mm 1fr;align-items:center;margin:5mm 0}
+.archbox{border:1.3px solid #bdd0d8;border-radius:3mm;padding:4mm 2mm;text-align:center;background:#f6fafb;min-height:27mm}
+.archbox b{display:block;color:var(--navy);font-size:11pt}.archbox small{display:block;color:var(--muted);margin-top:1mm}
+.archarr{text-align:center;color:var(--teal);font-size:15pt;font-weight:700;direction:ltr}
+.subnet{border:1px dashed #9eb4c1;padding:3mm;border-radius:3mm;background:#fbfcfd}
+.erd{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0}
+.entity{border:1px solid #b9ccd5;border-radius:2mm;overflow:hidden}
+.entity b{display:block;background:var(--navy);color:#fff;padding:1.3mm 2mm;font-size:8.4pt}
+.entity ul{list-style:none;margin:0;padding:1.5mm 2mm;font-size:7.1pt;line-height:1.5}
+.entity li{border-bottom:1px dotted #dce5ea;padding:.5mm 0}.entity li:last-child{border:0}
+.wire{border:1px solid #c9d7dd;border-radius:2.5mm;background:#fff;overflow:hidden;box-shadow:0 1.5mm 4mm #183b5010}
+.wirehead{background:var(--navy);color:#fff;padding:2mm 3mm;font-weight:700}.wirebody{padding:3mm}
+.wireline{height:4mm;border-radius:1mm;background:#e7eef1;margin:1.5mm 0}.wireline.short{width:55%}.wirebutton{display:inline-block;padding:1mm 3mm;border-radius:1.4mm;background:var(--teal);color:white;font-size:7pt;margin-top:1mm}
+.screenshot{width:100%;height:58mm;object-fit:cover;object-position:top center;border:1px solid var(--line);border-radius:2mm}
+.check{color:var(--green);font-weight:700}.cross{color:var(--red);font-weight:700}
+.note{padding:2.5mm 3mm;border-radius:2mm;background:#fff8e7;border-right:1.3mm solid var(--gold);margin:2mm 0}
+.cover{background:linear-gradient(145deg,#112f49 0%,#194e62 63%,#138995 100%);color:#fff}
+.cover .running{color:#d2e4eb;border-color:#ffffff42}.cover .brand{color:#fff}.cover .footer{color:#d2e4eb;border-color:#ffffff42}
+.cover h1{color:#fff;font-size:31pt;margin:12mm 0 4mm}.cover h2{color:#f4c85d;font-size:19pt}.cover .lead{color:#e0edf2}
+.coverbox{margin-top:12mm;padding:6mm;border:1px solid #ffffff55;border-radius:4mm;background:#ffffff0c}
+.covermark{width:24mm;height:24mm;border-radius:7mm;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:20pt;font-weight:700;box-shadow:0 2mm 5mm #0003}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:7mm}.cover-meta div{padding:2.6mm;border-bottom:1px solid #ffffff40}
+.cover-links a{color:#fff;text-decoration:none;border-bottom:1px dotted #fff}
+.blank{height:6mm;border-bottom:1px solid #8497a4;display:inline-block;min-width:36mm}
+.callout{font-size:8pt;color:#33546b;border-right:1mm solid var(--teal);padding-right:2mm;margin-top:2mm}
+@media screen{.page{box-shadow:0 3mm 12mm #183b501a}}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<section class="page cover">
+ <div class="running"><span class="brand">آسان‌وام</span><span>گزارش نهایی پروژهٔ مهندسی اینترنت</span></div>
+ <div class="body">
+  <div class="covermark">آو</div>
+  <div class="eyebrow" style="color:#f4c85d;margin-top:10mm">مستند تحلیل، طراحی، پیاده‌سازی و ارزیابی</div>
+  <h1>سامانهٔ رسیدگی به<br>درخواست وام دانشجویی</h1>
+  <h2>آسان‌وام</h2>
+  <p class="lead">یک وب‌اپلیکیشن فرایندمحور برای ثبت درخواست، بررسی نقش‌محور، پیگیری وضعیت و پرداخت آزمایشی اقساط</p>
+  <div class="coverbox">
+   <div class="cover-meta">
+    <div><span class="small" style="color:#c5dce5">درس</span><br>مهندسی اینترنت</div>
+    <div><span class="small" style="color:#c5dce5">استاد</span><br>مهدی صفرپور</div>
+    <div><span class="small" style="color:#c5dce5">تاریخ نسخه</span><br>۱ ژانویهٔ ۲۰۲۷</div>
+    <div><span class="small" style="color:#c5dce5">نسخهٔ پروژه</span><br>گزارش تحویل ۱٫۰</div>
+   </div>
+   <p class="cover-links" style="margin-top:5mm">دامنهٔ نمایشی <a href="https://ieproject.ir">ieproject.ir</a><br>مخزن کد <a href="https://github.com/mahdisafar/assanvam">github.com/mahdisafar/assanvam</a></p>
+  </div>
+  <p class="small" style="color:#d2e4eb;margin-top:8mm">این سامانه نمونهٔ آموزشی با داده‌های ساختگی است و برای دریافت یا پرداخت واقعی وام طراحی نشده است.</p>
+ </div>
+ <div class="footer"><span>بر پایهٔ راهنمای رسمی پروژه و شواهد ثبت‌شدهٔ کد</span><span>۰۱</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>خلاصهٔ مدیریتی و وضعیت تحویل</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۱ · نمای کلی</div><h2>از فرم ثبت تا نتیجهٔ قابل پیگیری</h2>
+  <p class="lead">آسان‌وام یک وب‌سایت صرفاً اطلاع‌رسان نیست. متقاضی درخواست واقعی را به API می‌فرستد، سرور ورودی و نقش را کنترل می‌کند، MariaDB داده را نگه می‌دارد و کارشناس و مدیر طبق گردش تعریف‌شده تصمیم می‌گیرند.</p>
+  <div class="stats"><div class="stat"><b>۴</b><span>نقش کاربردی</span></div><div class="stat"><b>۸</b><span>وضعیت پرونده</span></div><div class="stat"><b>۱۸</b><span>آزمون خودکار قبول</span></div><div class="stat"><b>۳</b><span>لایهٔ فنی متصل</span></div></div>
+  <div class="grid2">
+   <div class="card soft"><h3>اجزای تحویل‌شده</h3><p>سایت عمومی و پرتال HTML/CSS/JavaScript، API مبتنی بر FastAPI، پایگاه MariaDB روی سرور، پنل‌های متقاضی و کارکنان، گزارش آماری و برنامهٔ Flutter ویندوزی کارکنان.</p><p>نسخهٔ Windows با Setup 1.0.3 در سایت قرار دارد. تحویل کد و اسناد عمومی در مخزن GitHub ثبت شده است.</p></div>
+   <figure class="card" style="margin:0"><img class="screenshot" src="evidence/assanvam-homepage-desktop.png" alt="نمای صفحهٔ عمومی آسان‌وام"><figcaption class="tiny">نمای عمومی زنده از صفحهٔ خانه. دادهٔ خصوصی در تصویر نیست.</figcaption></figure>
+  </div>
+  <div class="rule"></div>
+  <div class="grid2">
+   <div class="card"><h3>پیوندهای ارزیابی</h3><p class="small">سایت <a href="https://ieproject.ir">https://ieproject.ir</a></p><p class="small">ورود و پرتال <a href="https://ieproject.ir/login.html">ورود</a> · <a href="https://ieproject.ir/portal.html">پرتال</a></p><p class="small">API <a href="https://ieproject.ir/docs">مستندات</a> · <a href="https://ieproject.ir/api/health">سلامت سرویس</a></p><p class="small">مخزن <a href="https://github.com/mahdisafar/assanvam">GitHub / assanvam</a></p></div>
+   <div class="card gold"><h3>حدود اعتماد به شواهد</h3><p class="small">آزمون‌های خودکار محلی روی SQLite موقت انجام شده‌اند. گردش و پایداری آنلاین جداگانه روی MariaDB بررسی شده است. این PDF نتیجهٔ ثبت‌شده را بیان می‌کند و معادل ممیزی مستقل یا تضمین سامانهٔ مالی واقعی نیست.</p></div>
+  </div>
+ </div>
+ <div class="footer"><span>گزارش نهایی · آسان‌وام</span><span>۰۲</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>مسئله، محدوده و نیازمندی‌های عملکردی</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۲ · نیازمندی‌ها</div><h2>مسئله و مرز پروژه</h2>
+  <div class="card soft"><p>متقاضی دانشجو باید بتواند درخواست وام و اطلاعات ضامن را ثبت کند، کد پیگیری بگیرد و پس از ورود دوباره آخرین وضعیت و سابقه را ببیند. کارشناس پرونده را بررسی می‌کند، مدیر درخواست‌های ارجاع‌شده و پرداخت آزمایشی را اداره می‌کند و گزارش‌گر تنها آمار تجمیعی می‌بیند. کنترل‌های اصلی در سرور اعمال می‌شوند و داده در پایگاه رابطه‌ای ماندگار است.</p><p class="small"><b>در محدوده</b> سایت و پرتال، API، احراز هویت، نقش‌ها، گردش وضعیت، تاریخچه، اقساط نمایشی، گزارش، استقرار HTTPS و کلاینت دسکتاپ کارکنان.</p><p class="small"><b>بیرون از محدوده</b> پرداخت بانکی، پیامک واقعی، احراز هویت ملی، اتصال به صندوق یا بانک، دادهٔ حقیقی و SLA عملیاتی.</p></div>
+  <h3 style="margin-top:4mm">بازیگران و مجوزها</h3>
+  <table><thead><tr><th>نقش</th><th>کارهای مجاز</th><th>مرز مهم</th></tr></thead><tbody>
+   <tr><td>متقاضی</td><td>ثبت و دیدن پرونده‌های خود، اصلاح فقط در NEEDS_FIX</td><td>پروندهٔ متقاضی دیگر و صف کارکنان ممنوع</td></tr>
+   <tr><td>کارشناس</td><td>صف، شروع بررسی، درخواست اصلاح، رد یا تأیید کارشناسی</td><td>تأیید نهایی پروندهٔ بالای آستانه و پرداخت ممنوع</td></tr>
+   <tr><td>مدیر</td><td>صف، تصمیم نهایی پروندهٔ ارجاع‌شده، پرداخت آزمایشی</td><td>تغییر فقط از وضعیت مجاز و با یادداشت لازم</td></tr>
+   <tr><td>گزارش‌گر</td><td>تعداد و جمع مبالغ بر پایهٔ وضعیت</td><td>به هویت و جزئیات پرونده دسترسی ندارد</td></tr>
+  </tbody></table>
+  <h3>نیازمندی‌های عملکردی</h3>
+  <table><thead><tr><th>شناسه</th><th>قابلیت و معیار موفقیت</th><th>کنترل ناموفق</th></tr></thead><tbody>
+   <tr><td>FR01</td><td>ثبت‌نام متقاضی، ورود و بازیابی هویت از API</td><td>ایمیل تکراری، رمز نامعتبر یا role injection رد شود</td></tr>
+   <tr><td>FR02</td><td>ثبت پرونده با مبلغ، هدف، مدت و حداقل دو ضامن</td><td>دادهٔ نامعتبر 422 بدهد و رکورد ناقص نسازد</td></tr>
+   <tr><td>FR03</td><td>دیدن پرونده و تاریخچهٔ خود، اصلاح همان پرونده در NEEDS_FIX</td><td>مالک دیگر 403 بگیرد؛ شناسهٔ اصلی حفظ شود</td></tr>
+   <tr><td>FR04</td><td>صف کارکنان با فیلتر وضعیت، شناسه و صفحه‌بندی</td><td>نقش غیرکارمند نتواند فهرست بگیرد</td></tr>
+   <tr><td>FR05</td><td>تصمیم نقش‌محور با ثبت اتمی وضعیت و تاریخچه</td><td>گذار غیرمجاز 409 و بدون تغییر بماند</td></tr>
+   <tr><td>FR06</td><td>پرداخت نمایشی توسط مدیر و ساخت اقساط با مجموع اصل وام</td><td>پرداخت زودهنگام یا تکراری رد شود</td></tr>
+   <tr><td>FR07</td><td>گزارش‌گر، فقط دادهٔ تجمیعی و بدون جزئیات افراد ببیند</td><td>جزئیات درخواست و تاریخچه ممنوع باشد</td></tr>
+   <tr><td>FR08</td><td>ارجاع خودکار SUBMITTEDهای معطل پس از ۷۲ ساعت</td><td>پروندهٔ تازه یا اجرای دوباره رویداد اضافی نسازد</td></tr>
+  </tbody></table>
+ </div>
+ <div class="footer"><span>منبع تفصیلی: docs/requirements.md</span><span>۰۳</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>نیازمندی‌های غیرعملکردی و داستان‌های کاربر</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۳ · معیار پذیرش</div><h2>کیفیت قابل سنجش</h2>
+  <table><thead><tr><th>شناسه</th><th>معیار</th><th>شاهد فعلی</th></tr></thead><tbody>
+   <tr><td>NFR01</td><td>مالکیت و نقش در API کنترل شوند</td><td>آزمون دو متقاضی و نقش نامجاز با 401/403</td></tr>
+   <tr><td>NFR02</td><td>داده بعد از restart باقی بماند</td><td>SQLite محلی و MariaDB آنلاین بررسی شده‌اند</td></tr>
+   <tr><td>NFR03</td><td>صفحات اصلی در viewport 360px اسکرول افقی نداشته باشند</td><td>عرض سند 345px و فوکوس صفحه‌کلید بررسی شد</td></tr>
+   <tr><td>NFR04</td><td>معیار پیشنهادی p95 زیر یک ثانیه برای 20 درخواست و 100 پرونده</td><td>SQLite محلی 11.26ms / 11.73ms در دو حالت ایندکس؛ تولیدی نیست</td></tr>
+   <tr><td>NFR05 · تکمیلی</td><td>اسرار از مخزن و پیام خطا دور بمانند</td><td>.env خارج Git، خطا بدون SQL و آزمون لاگ امن</td></tr>
+  </tbody></table>
+  <h3>داستان‌های کاربر و پذیرش</h3>
+  <div class="grid2">
+   <div class="card"><h3>۱ · متقاضی، ثبت</h3><p class="small">به‌عنوان دانشجو می‌خواهم درخواست، مبلغ، هدف، مدت و دو ضامن را ثبت کنم تا شناسهٔ پیگیری بگیرم.</p><p class="tiny">پذیرش: درخواست معتبر SUBMITTED و تاریخچهٔ آغازین دارد. هدف خالی یا مبلغ بالاتر از سقف رد می‌شود.</p></div>
+   <div class="card"><h3>۲ · متقاضی، پیگیری</h3><p class="small">می‌خواهم بعد از ورود دوباره وضعیت، یادداشت و اقساط پروندهٔ خودم را ببینم.</p><p class="tiny">پذیرش: داده از API برگردد. شناسهٔ مالک دیگر 403 بدهد. اصلاح فقط در NEEDS_FIX و با همان شناسه انجام شود.</p></div>
+   <div class="card"><h3>۳ · کارشناس، بررسی</h3><p class="small">می‌خواهم صف را فیلتر کنم و تصمیم قابل ردگیری ثبت کنم.</p><p class="tiny">پذیرش: یادداشت اصلاح یا رد اجباری است. گذار نامجاز 409 می‌دهد و تاریخچه عوض نمی‌شود.</p></div>
+   <div class="card"><h3>۴ · مدیر، پرداخت</h3><p class="small">می‌خواهم درخواست ارجاع‌شده را تصمیم‌گیری و اقساط نمایشی را ثبت کنم.</p><p class="tiny">پذیرش: فقط APPROVED قابل پرداخت است. تعداد قسط و مجموع آن با مدت و اصل وام برابر می‌شود.</p></div>
+  </div>
+  <div class="note"><b>واحد و سقف</b> مبلغ‌ها به تومان و صحیح‌اند. سقف درخواست برابر امتیاز اعتبار ضرب‌در ۱۰۰٬۰۰۰ تومان است. مدت بازپرداخت ۱ تا ۶۰ ماه و حداقل ضامنان دو نفر است.</div>
+ </div>
+ <div class="footer"><span>سناریوها در backend/tests و docs/tests.md پوشش داده شده‌اند</span><span>۰۴</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>گردش وضعیت پرونده</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۴ · گردش فرایند</div><h2>چرخهٔ درخواست تا پرداخت نمایشی</h2>
+  <p class="small">تغییر وضعیت در سرور و همراه تاریخچه ثبت می‌شود. هر مسیر خارج از این مدل رد می‌شود. اصلاح پرونده دوباره همان شناسه را به صف ثبت می‌فرستد.</p>
+  <div class="flow">
+   <div class="node"><strong>SUBMITTED</strong>ثبت متقاضی</div><span class="arrow">←</span>
+   <div class="node"><strong>UNDER_REVIEW</strong>شروع کارشناس</div><span class="arrow">←</span>
+   <div class="node"><strong>OFFICER_APPROVED</strong>تأیید کارشناسی</div><span class="arrow">←</span>
+   <div class="node"><strong>APPROVED</strong>تصمیم نهایی</div><span class="arrow">←</span>
+   <div class="node"><strong>PAID</strong>پرداخت آزمایشی</div>
+  </div>
+  <div class="grid2">
+   <div class="branch"><h3>اصلاح و ارسال دوباره</h3><p class="small"><span class="latin">UNDER_REVIEW</span> ← کارشناس با یادداشت ← <span class="latin">NEEDS_FIX</span> ← مالک اصلاح ← <span class="latin">SUBMITTED</span></p></div>
+   <div class="branch"><h3>رد درخواست</h3><p class="small"><span class="latin">UNDER_REVIEW</span> ← کارشناس با دلیل ← <span class="latin">REJECTED</span> یا <span class="latin">OFFICER_APPROVED</span> ← مدیر با دلیل ← <span class="latin">REJECTED</span></p></div>
+  </div>
+  <div class="branch"><h3>ارجاع خودکار</h3><p class="small">سرویس زمان‌بندی‌شده هر ساعت درخواست‌های <span class="latin">SUBMITTED</span> قدیمی‌تر از ۷۲ ساعت را به <span class="latin">AUTO_ESCALATED</span> می‌برد. کارشناس می‌تواند بررسی را شروع کند. ثبت مجدد، زمان انتظار را تازه می‌کند و اجرای بعدی رخداد تکراری نمی‌سازد.</p></div>
+  <div class="grid2" style="margin-top:4mm">
+   <div class="card gold"><h3>آستانهٔ تصمیم</h3><p class="small">تا ۱۰٬۰۰۰٬۰۰۰ تومان، کارشناس می‌تواند درخواست را APPROVED کند. مبلغ بیشتر به OFFICER_APPROVED می‌رود و مدیر باید تصمیم نهایی بگیرد.</p></div>
+   <div class="card soft"><h3>اثر پرداخت</h3><p class="small">پرداخت فقط برای مدیر و پروندهٔ APPROVED مجاز است. وضعیت، تاریخچه و اقساط در یک تراکنش ثبت می‌شوند. مجموع قسط‌ها دقیقاً برابر مبلغ درخواست است.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:4mm">مدل پیاده‌شده در backend/app/services/transitions.py و scheduler.py · قواعد کامل در docs/business-rules.md</p>
+ </div>
+ <div class="footer"><span>دادهٔ نمایش و پرداخت ساختگی است</span><span>۰۵</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>معماری و مرزبندی اجزا</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۵ · معماری</div><h2>سه لایهٔ متصل و یک نقطهٔ کنترل</h2>
+  <p class="small">مرورگر و برنامهٔ کارکنان با HTTPS فقط با API ارتباط دارند. پایگاه داده در شبکهٔ عمومی باز نیست و مجوز در Backend ارزیابی می‌شود.</p>
+  <div class="arch">
+   <div class="archbox"><b>Frontend</b><small>HTML · CSS · JavaScript</small><small>Flutter Windows staff client</small></div>
+   <div class="archarr">⇄<small style="display:block;font-size:7pt">HTTPS / JSON</small></div>
+   <div class="archbox"><b>Backend</b><small>FastAPI · Python</small><small>Auth · validation · state rules</small></div>
+   <div class="archarr">⇄<small style="display:block;font-size:7pt">SQLAlchemy</small></div>
+   <div class="archbox"><b>Database</b><small>MariaDB · Alembic</small><small>Users · loans · history</small></div>
+  </div>
+  <div class="subnet"><h3>چیدمان استقرار روی VPS</h3>
+   <div class="grid4"><div class="card soft"><b>Nginx</b><br><span class="tiny">پورت عمومی 80/443<br>TLS و فایل‌های سایت</span></div><div class="card soft"><b>FastAPI</b><br><span class="tiny">systemd<br>127.0.0.1:8000</span></div><div class="card soft"><b>MariaDB</b><br><span class="tiny">loopback<br>درگاه DB خصوصی</span></div><div class="card soft"><b>Domain</b><br><span class="tiny">ieproject.ir + www<br>HTTPS فعال</span></div></div>
+  </div>
+  <h3 style="margin-top:5mm">تصمیم‌های فنی</h3>
+  <table><thead><tr><th>بخش</th><th>فناوری</th><th>دلیل در محدودهٔ درس</th></tr></thead><tbody>
+   <tr><td>وب عمومی و پرتال</td><td>HTML/CSS/JavaScript</td><td>قابل اجرا در مرورگر و متصل به API موجود</td></tr>
+   <tr><td>API</td><td>Python / FastAPI</td><td>قرارداد JSON روشن، اعتبارسنجی سمت سرور و مستندات OpenAPI</td></tr>
+   <tr><td>پایگاه داده</td><td>MariaDB / SQLAlchemy / Alembic</td><td>روابط، قیود و مهاجرت افزایشی</td></tr>
+   <tr><td>کلاینت کارکنان</td><td>Flutter Windows x64</td><td>نسخهٔ Setup 1.0.3 منتشر شده و API آنلاین را صدا می‌زند</td></tr>
+  </tbody></table>
+  <div class="note">در محیط توسعه، <span class="latin">run-system.bat</span> سرویس‌های محلی را راه می‌اندازد. استقرار عمومی از Nginx، systemd و MariaDB استفاده می‌کند. حالت باز CORS برای اجرای آزمایشی محلی است و تنظیم تولید محسوب نمی‌شود.</div>
+ </div>
+ <div class="footer"><span>docs/design.md · docs/deployment.md</span><span>۰۶</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>مدل داده و یکپارچگی</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۶ · Database</div><h2>مدل رابطه‌ای و قیود داده</h2>
+  <p class="small">پنج موجودیت هسته‌ای، مالکیت درخواست، ضامنان، اقساط و رد تصمیم را مدل می‌کنند. Migration افزایشی و schema نمایشی مستند شده‌اند.</p>
+  <div class="erd">
+   <div class="entity"><b>users</b><ul><li><b>PK</b> id</li><li>name, email <b>unique</b></li><li>password_hash</li><li>role, credit_score, is_active</li><li>created_at</li></ul></div>
+   <div class="entity"><b>loan_requests</b><ul><li><b>PK</b> id · <b>FK</b> applicant_id</li><li>amount, purpose, months_count</li><li>status, rejection_reason</li><li>created_at, updated_at</li><li>status/created/updated indexes</li></ul></div>
+   <div class="entity"><b>guarantors</b><ul><li><b>PK</b> id · <b>FK</b> loan_request_id</li><li>name, national_code</li><li>is_approved</li><li>unique loan + national_code</li></ul></div>
+   <div class="entity"><b>installments</b><ul><li><b>PK</b> id · <b>FK</b> loan_request_id</li><li>amount, due_date, is_paid</li><li>paid_at</li><li>unique loan + due_date</li></ul></div>
+   <div class="entity"><b>status_history</b><ul><li><b>PK</b> id · <b>FK</b> loan_request_id</li><li>changed_by → users</li><li>old_status, new_status, note</li><li>created_at</li></ul></div>
+   <div class="entity"><b>ارتباط‌ها</b><ul><li>users 1 → N loan_requests</li><li>loan_requests 1 → N guarantors</li><li>loan_requests 1 → N installments</li><li>loan_requests 1 → N status_history</li><li>users 1 → N تغییرات ثبت‌شده</li></ul></div>
+  </div>
+  <h3>قیدها و تراکنش‌ها</h3>
+  <div class="grid2">
+   <div class="card soft"><p class="small">ایمیل کاربر یکتا است. مبلغ باید مثبت و مدت بین ۱ تا ۶۰ باشد. متن هدف خالی نیست. شناسهٔ ملی ضامن در همان پرونده تکرار نمی‌شود. کلیدهای خارجی ارتباط رکوردها را حفظ می‌کنند.</p></div>
+   <div class="card soft"><p class="small">تغییر وضعیت همراه تاریخچه اتمی است. پرداخت، تغییر وضعیت و تولید اقساط یک تراکنش دارند. تست تکرارپذیر migration روی SQLite انجام شده و نسخهٔ Alembic آنلاین روی 0002 است.</p></div>
+  </div>
+  <div class="note"><b>نکتهٔ نگهداری</b> فایل <span class="latin">database/schema.sql</span> برای ساخت تازه است و DROP دارد. دیتابیس جاری با Alembic مهاجرت می‌کند. اجرای schema روی دادهٔ واقعی توصیه نشده است.</div>
+ </div>
+ <div class="footer"><span>database/schema.sql · backend/alembic/versions</span><span>۰۷</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>قرارداد API</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۷ · Backend</div><h2>مسیرها و مرز مجوز</h2>
+  <p class="small">مسیرهای دارای توکن از هدر Bearer استفاده می‌کنند. نقش فعال از DB بررسی می‌شود. خطاهای پرکاربرد 401، 403، 404، 409، 422 و 503 هستند.</p>
+  <table><thead><tr><th>روش و مسیر</th><th>مجوز</th><th>کارکرد و اثر مهم</th></tr></thead><tbody>
+   <tr><td class="latin">GET /api/health</td><td>عمومی</td><td>سلامت فرایند و دسترسی سرویس</td></tr>
+   <tr><td class="latin">POST /api/auth/register</td><td>عمومی</td><td>ساخت applicant؛ نقش از ورودی پذیرفته نمی‌شود</td></tr>
+   <tr><td class="latin">POST /api/auth/login<br>GET /api/auth/me</td><td>عمومی / نشست معتبر</td><td>ورود JWT و خواندن هویت/نقش جاری</td></tr>
+   <tr><td class="latin">POST /api/loans</td><td>applicant</td><td>اعتبارسنجی و ساخت درخواست، ضامن و رویداد اولیه</td></tr>
+   <tr><td class="latin">GET /api/loans/mine</td><td>applicant</td><td>فهرست پرونده‌های همان مالک</td></tr>
+   <tr><td class="latin">GET /api/loans/{id}<br>GET /api/loans/{id}/history</td><td>مالک، officer، manager</td><td>جزئیات و تاریخچه؛ reporter رد می‌شود</td></tr>
+   <tr><td class="latin">PATCH /api/loans/{id}</td><td>مالک در NEEDS_FIX</td><td>ویرایش و ارسال دوباره با شناسهٔ ثابت</td></tr>
+   <tr><td class="latin">GET /api/officer/loans</td><td>officer، manager</td><td>فیلتر وضعیت/شناسه و صفحه‌بندی</td></tr>
+   <tr><td class="latin">PATCH /api/loans/{id}/status</td><td>وابسته به گذار</td><td>قانون نقش/وضعیت، یادداشت لازم و تاریخچهٔ اتمی</td></tr>
+   <tr><td class="latin">POST /api/loans/{id}/pay</td><td>manager در APPROVED</td><td>ثبت پرداخت آزمایشی و ساخت قسط در تراکنش</td></tr>
+   <tr><td class="latin">GET /api/reporter/summary</td><td>reporter</td><td>خلاصهٔ جمعی بدون مشخصات پرونده</td></tr>
+  </tbody></table>
+  <div class="grid2">
+   <div class="card"><h3>نمونهٔ درخواست ثبت</h3><p class="latin">POST /api/loans</p><p class="small">JSON شامل amount، purpose، months_count و آرایهٔ guarantors است. پاسخ موفق 201 و شامل شناسهٔ ذخیره‌شده است.</p></div>
+   <div class="card"><h3>معنای خطاها</h3><p class="small"><span class="latin">401</span> نشست نامعتبر · <span class="latin">403</span> نقش/مالکیت · <span class="latin">409</span> گذار ناسازگار · <span class="latin">422</span> داده نامعتبر</p></div>
+  </div>
+  <p class="tiny">قرارداد کامل ورودی، پاسخ، اثر DB و خطا در docs/api.md و OpenAPI آنلاین موجود است.</p>
+ </div>
+ <div class="footer"><span>مرورگر مستقیماً به پایگاه داده وصل نمی‌شود</span><span>۰۸</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>رابط کاربری و دسترس‌پذیری</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۸ · Frontend</div><h2>صفحه‌ها برای یک فرایند کامل</h2>
+  <div class="grid2">
+   <div class="wire"><div class="wirehead">صفحهٔ عمومی</div><div class="wirebody"><div class="wireline short"></div><div class="wireline"></div><div class="wireline"></div><span class="wirebutton">شروع درخواست</span> <span class="wirebutton" style="background:#16334c">دریافت برنامهٔ کارکنان</span></div></div>
+   <div class="wire"><div class="wirehead">پرتال متقاضی</div><div class="wirebody"><div class="wireline short"></div><div class="wireline"></div><div class="wireline"></div><div class="wireline short"></div><span class="tag">وضعیت جاری</span></div></div>
+   <div class="wire"><div class="wirehead">صف کارکنان</div><div class="wirebody"><div class="wireline"></div><div class="wireline"></div><div class="wireline"></div><span class="tag goldtag">فیلتر و شناسه</span> <span class="tag">عملیات نقش‌محور</span></div></div>
+   <div class="wire"><div class="wirehead">گزارش‌گر</div><div class="wirebody"><div class="wireline short"></div><div class="wireline"></div><div class="wireline short"></div><span class="tag greentag">آمار تجمیعی</span></div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="grid2">
+   <div class="card soft"><h3>شواهد موبایل و دسترس‌پذیری</h3><p class="small">در viewport 360px عرض سند و بدنه 345px گزارش شد و اسکرول افقی نداشت. لینک‌ها با Tab فوکوس قابل مشاهده دارند. عنوان، توضیح متا، H1، sitemap، noindex پنل خصوصی و پاسخ واقعی 404 بررسی شده‌اند.</p></div>
+   <div class="card soft"><h3>سئو و حریم خصوصی</h3><p class="small">صفحات عمومی دارای عنوان و توضیح‌اند. پنل‌های حساب و مسیرهای خصوصی noindex هستند. robots.txt راهکار امنیتی نیست؛ کنترل اطلاعات با احراز هویت و مجوز API انجام می‌شود.</p></div>
+  </div>
+  <div class="note">وایرفریم‌های این صفحه شماتیک‌اند و تصویر واقعی پنل خصوصی نیستند. ثبت شواهد بصری موبایل به‌صورت PNG در این نسخه انجام نشده است؛ اندازه‌گیری viewport و بررسی فوکوس در فایل شواهد ثبت شده‌اند.</div>
+ </div>
+ <div class="footer"><span>docs/evidence/mobile-and-accessibility.md</span><span>۰۹</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>امنیت کاربردی و حریم داده</span></div>
+ <div class="body">
+  <div class="eyebrow">۰۹ · کنترل‌های امنیتی</div><h2>اعتماد در سرور اعمال می‌شود</h2>
+  <table><thead><tr><th>خطر</th><th>کنترل پیاده‌شده</th><th>شاهد</th></tr></thead><tbody>
+   <tr><td>دستکاری نقش در ثبت‌نام</td><td>ثبت‌نام عمومی همیشه applicant می‌سازد؛ نقش ارسالی رد می‌شود</td><td>422 برای role injection</td></tr>
+   <tr><td>حدس رمز یا سرقت نشست</td><td>bcrypt برای گذرواژه، JWT برای نشست و چک فعال‌بودن کاربر در DB</td><td>login نقش‌محور؛ JWT secret پس از hardening چرخید</td></tr>
+   <tr><td>دسترسی افقی به پرونده</td><td>مالکیت برای خواندن و ویرایش در API کنترل می‌شود</td><td>کاربر دوم 403 می‌گیرد</td></tr>
+   <tr><td>دسترسی به عملیات کارمند</td><td>نقش‌های officer، manager و reporter در هر route تفکیک شده‌اند</td><td>درخواست متقاضی به صف/پرداخت 403</td></tr>
+   <tr><td>SQL injection و XSS</td><td>ORM/پارامترهای امن و نمایش literal متن کاربر</td><td>رشتهٔ آزمون به صورت متن ماند؛ جدول‌ها سالم ماندند</td></tr>
+   <tr><td>نشت secret و اطلاعات DB</td><td>.env بیرون Git، DB روی loopback، خطا بدون SQL/stack trace</td><td>بازبینی مخزن و آزمون لاگ</td></tr>
+   <tr><td>تغییر وضعیت ناسازگار</td><td>ماشین وضعیت و تراکنش؛ قیدهای DB برای یکپارچگی</td><td>409 و آزمون rollback</td></tr>
+   <tr><td>انتقال عمومی</td><td>HTTPS با Let’s Encrypt و redirect از HTTP</td><td>دامنه و www با HTTPS 200؛ HTTP به HTTPS 301</td></tr>
+  </tbody></table>
+  <div class="grid2">
+   <div class="card gold"><h3>گذرواژه‌ها و حساب‌های نمایشی</h3><p class="small">رمز حساب‌های نمونه و کلید JWT در گزارش و GitHub درج نشده‌اند. رمز seed محلی از محیط می‌آید و حداقل طول دارد. برای دفاع اطلاعات ورود باید جداگانه و خصوصی به ارزیاب ارائه شود.</p></div>
+   <div class="card"><h3>دادهٔ آزمون</h3><p class="small">نام، ایمیل، مبلغ و شناسه‌های تست ساختگی‌اند. سرویس پرداخت بانکی یا پیامک واقعی وجود ندارد. از ورود اطلاعات شخصی یا مالی واقعی به این نمونه خودداری شود.</p></div>
+  </div>
+  <p class="tiny">این موارد کنترل‌های پایه برای پروژهٔ درسی‌اند و گواهی انطباق سازمانی یا آزمون نفوذ مستقل محسوب نمی‌شوند.</p>
+ </div>
+ <div class="footer"><span>docs/business-rules.md · docs/evidence/online-deployment-checks.md</span><span>۱۰</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>برنامه و نتیجهٔ آزمون</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۰ · آزمون</div><h2>آزمون‌های مثبت، منفی و استقرار</h2>
+  <div class="stats"><div class="stat"><b>۱۸</b><span>قبول</span></div><div class="stat"><b>۰</b><span>ناموفق</span></div><div class="stat"><b>۱</b><span>هشدار deprecation</span></div><div class="stat"><b>۲</b><span>محیط دادهٔ آزموده</span></div></div>
+  <table><thead><tr><th>شناسه</th><th>سناریو</th><th>واقعیت آزموده</th><th>وضعیت</th></tr></thead><tbody>
+   <tr><td>T01–T02</td><td>ثبت معتبر/نامعتبر، اعتبارسنجی مبلغ و ضامن</td><td>شناسهٔ واقعی؛ 422 و عدم ایجاد رکورد ناقص</td><td class="check">قبول</td></tr>
+   <tr><td>T03–T04</td><td>چرخهٔ کامل، restart و پیگیری دوباره</td><td>SQLite محلی؛ API و رابط مرورگر</td><td class="check">قبول</td></tr>
+   <tr><td>T05–T06</td><td>پرداخت غیرمجاز، مالکیت و نقش‌ها</td><td>401/403؛ وضعیت و DB بدون تغییر ناخواسته</td><td class="check">قبول</td></tr>
+   <tr><td>T07</td><td>رشتهٔ مخرب HTML/SQL</td><td>متن اجرا نشد؛ API و جدول‌ها در دسترس ماندند</td><td class="check">قبول</td></tr>
+   <tr><td>T08–T09</td><td>HTTPS، صفحات عمومی، موبایل، سئو و 404</td><td>مرورگر و دامنهٔ زنده؛ redirect و متادیتا</td><td class="check">قبول</td></tr>
+   <tr><td>T10</td><td>بکاپ و بازیابی SQLite آزمایشی</td><td>پرونده، تاریخچه و اقساط پس از restore قابل خواندن بود</td><td class="check">قبول</td></tr>
+   <tr><td>T11–T12</td><td>چرخهٔ واقعی API، ماندگاری و بکاپ MariaDB</td><td>روی سرور؛ بازیابی در DB موقت و برابر بودن ۶ جدول</td><td class="check">قبول</td></tr>
+   <tr><td>T13</td><td>Setup ویندوز و دانلود عمومی</td><td>HTTP 200؛ اندازه و SHA-256 دانلود برابر build</td><td class="check">قبول</td></tr>
+   <tr><td>T14</td><td>امنیت seed و پنج حساب ساختگی</td><td>ورود HTTPS با نقش درست؛ secretها در سند نیستند</td><td class="check">قبول</td></tr>
+  </tbody></table>
+  <div class="note"><b>منابع قابل بازبینی</b> خروجی pytest در <span class="latin">docs/evidence/pytest.txt</span>، نتایج آنلاین در <span class="latin">online-deployment-checks.md</span>، گردش مرورگر در <span class="latin">local-ui-workflow.md</span> و شواهد موبایل در <span class="latin">mobile-and-accessibility.md</span> هستند.</div>
+  <p class="small">pytest جاری ۱۸ قبول، صفر شکست و یک هشدار deprecation از Starlette/httpx داشت. هشدار باعث شکست آزمون نشده است.</p>
+ </div>
+ <div class="footer"><span>آزمون‌های خودکار روی SQLite؛ بررسی جداگانهٔ API آنلاین روی MariaDB</span><span>۱۱</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>کیفیت داده و محدودیت ادعا</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۱ · تحلیل نتیجه‌ها</div><h2>چه چیزی ثابت شد و چه چیزی نه</h2>
+  <div class="grid2">
+   <div class="card"><h3>شواهد مثبت</h3><ul class="small"><li>مسیر ثبت تا پرداخت و مشاهدهٔ نتیجه در API آنلاین اجرا شد.</li><li>API پس از restart همان پرونده را از MariaDB خواند.</li><li>نقش، مالکیت، گذار نامجاز و role injection با پاسخ مورد انتظار رد شدند.</li><li>Backup MariaDB در پایگاه موقت restore شد و شمار شش جدول برابر بود.</li><li>پکیج Windows از سایت دریافت شد و hash آن با فایل build برابر بود.</li><li>مهاجرت آنلاین روی 0002_integrity_and_queue_indexes بود.</li></ul></div>
+   <div class="card gold"><h3>محدودیت‌ها</h3><ul class="small"><li>آزمون فشار چندکاربره و بار تولیدی انجام نشده است.</li><li>سنجش p95 فقط SQLite حافظه‌ای/TestClient است؛ نتیجه به MySQL تعمیم داده نمی‌شود.</li><li>بکاپ زمان‌بندی‌شده و نسخهٔ بیرون VPS هنوز تنظیم نشده است.</li><li>پرداخت و پیامک واقعی خارج از محدوده‌اند.</li><li>گردش کارکنان آنلاین از API تست شد، نه همهٔ اقدام‌ها با کلیک در پنل.</li></ul></div>
+  </div>
+  <h3 style="margin-top:5mm">اندازه‌گیری صف</h3>
+  <p class="small">با ۱۰۰ پروندهٔ ساختگی و ۲۰ فراخوانی در هر دور، در SQLite p95 بدون ایندکس هدف 11.26ms و با ایندکس مرکب 11.73ms بود. زمان کمی بیشتر شد و بهبود latency ادعا نمی‌شود. شواهد معتبر این آزمایش، حذف temporary sort از query plan است. هر دو مقدار زیر معیار پیشنهادی محلی یک ثانیه‌اند، اما آزمون تولیدی نیستند.</p>
+  <div class="grid2">
+   <div class="card soft"><h3>کد و ساخت</h3><p class="small"><span class="latin">pytest</span>، <span class="latin">compileall</span> و <span class="latin">node --check</span> قبول شدند. migration روی SQLite آزموده شد و migration جاری MariaDB بازبینی شد.</p></div>
+   <div class="card soft"><h3>کلاینت دسکتاپ</h3><p class="small">Setup نسخهٔ 1.0.3 در سایت منتشر و دریافت آن تأیید شد. در محیط فعلی، بازسازی Flutter Windows هنگام کامپایل افزونه به دلیل نبود <span class="latin">atlstr.h</span> در Visual Studio متوقف شده است. دانلود Setup موجود است؛ build مجدد در این محیط ادعا نمی‌شود.</p></div>
+  </div>
+  <div class="note">نمره را استاد با توجه به دفاع و معیارهای روبریک تعیین می‌کند. این گزارش ادعای تضمین نمرهٔ کامل ندارد؛ قابلیت آزمایش‌نشده برای اثبات‌شده شمرده نشده است.</div>
+ </div>
+ <div class="footer"><span>نتیجهٔ عددی بدون تعمیم به بار یا زیرساخت دیگر</span><span>۱۲</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>استقرار و بستهٔ قابل دریافت</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۲ · عملیات</div><h2>دامنه، سرویس‌ها و نگهداری</h2>
+  <table><thead><tr><th>مولفه</th><th>وضعیت ثبت‌شده</th><th>نشانی/نکته</th></tr></thead><tbody>
+   <tr><td>دامنه</td><td>اصلی و www فعال و پاسخ‌گو</td><td class="latin">ieproject.ir / www.ieproject.ir</td></tr>
+   <tr><td>TLS</td><td>Let’s Encrypt و تمدید خودکار Certbot</td><td>HTTP به HTTPS با 301 منتقل می‌شود</td></tr>
+   <tr><td>سیستم‌عامل</td><td>CentOS Stream 9</td><td>VPS با IPv4 عمومی</td></tr>
+   <tr><td>Web/API/DB</td><td>Nginx / FastAPI / MariaDB 10.5.29</td><td>API و DB فقط loopback</td></tr>
+   <tr><td>Migration</td><td>0002_integrity_and_queue_indexes</td><td>نسخهٔ آنلاین در شواهد ثبت شده</td></tr>
+   <tr><td>Setup Windows</td><td>Staff-only x64، نسخهٔ 1.0.3</td><td class="latin">/downloads/AssanVam-Staff-Setup-1.0.3.exe</td></tr>
+  </tbody></table>
+  <div class="card soft"><h3>بررسی نسخهٔ ویندوز</h3><p class="small">حجم ثبت‌شده 29,436,431 بایت است. SHA-256 فایل دانلودشده با build محلی تطبیق داده شد.</p><p class="latin">e743b9361a84724c2f122aa1b5ac9b5ff1bfeb41143777bbe97f91b078a334ec</p></div>
+  <h3 style="margin-top:4mm">چرخهٔ انتشار و backup</h3>
+  <div class="grid2">
+   <div class="card"><p class="small">پیش از تغییر کد یا migration، وضعیت سرویس و backup بررسی شود. Nginx فایل عمومی را ارائه می‌کند و systemd برنامهٔ API را اجرا می‌کند. secretها تنها در فایل محیط سمت سرور هستند و در گزارش نیامده‌اند.</p></div>
+   <div class="card"><p class="small">یک backup فشردهٔ MariaDB ساخته و با gzip بررسی شد. restore در دیتابیس موقت انجام شد. backup روی همان VPS بود. برنامهٔ خودکار و نسخهٔ off-site هنوز وجود ندارد.</p></div>
+  </div>
+  <div class="note"><b>مخزن کد</b> <a href="https://github.com/mahdisafar/assanvam">https://github.com/mahdisafar/assanvam</a> · تاریخچهٔ Git از snapshot موجود پروژه آغاز شده است؛ commitهای گذشته جعل نشده‌اند. فایل env، رمزها و خروجی‌های build در مخزن عمومی نیستند.</div>
+  <p class="tiny">راهنمای فرمان‌های نگهداری و اطلاعات دقیق فایل انتشار در docs/deployment.md است. مسیر فعلی برای نمایش آموزشی است و طرح بازیابی بحران یا محل دوم محسوب نمی‌شود.</p>
+ </div>
+ <div class="footer"><span>نسخهٔ وب زنده است؛ پایگاه داده به اینترنت مستقیم باز نیست</span><span>۱۳</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>گزارش استفاده از هوش مصنوعی</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۳ · فرایند توسعه</div><h2>AI به‌عنوان همکار، نه جایگزین آزمون</h2>
+  <p class="small">در توسعه از Codex/مدل زبانی برای تحلیل خطا، پیشنهاد پیاده‌سازی، نوشتن آزمون و بازبینی مستند استفاده شد. تصمیم نهایی، اجرای تست، تأیید شواهد و مسئولیت نتیجه با گروه است.</p>
+  <table><thead><tr><th>مرحله</th><th>کمک مدل</th><th>بررسی انسانی و نتیجه</th></tr></thead><tbody>
+   <tr><td>تحلیل و طراحی</td><td>تبدیل نقش‌ها، قوانین و معیارها به SRS، API، state flow و ERD</td><td>با راهنمای استاد و رفتار کد مقایسه شد</td></tr>
+   <tr><td>Backend و DB</td><td>اعتبارسنجی، تراکنش‌ها، migration و آزمون منفی</td><td>18 تست، schema و migration جدا بررسی شدند</td></tr>
+   <tr><td>Frontend</td><td>صفحه‌های نقش‌محور، پیام خطا، RTL و اندازهٔ موبایل</td><td>مرورگر، متن مخرب، فوکوس و اندازه‌گیری viewport انجام شد</td></tr>
+   <tr><td>دیباگ Windows</td><td>تحلیل خطای toolchain و لایهٔ native</td><td>مشکل <span class="latin">atlstr.h</span> به کد Dart نسبت داده نشد و build مجدد ادعا نشد</td></tr>
+   <tr><td>انتشار</td><td>بازبینی .gitignore، تنظیمات seed و گزارش تست‌ها</td><td>مخزن عمومی بررسی شد؛ secretها حذف ماندند؛ ورودهای ساختگی دوباره آزموده شدند</td></tr>
+  </tbody></table>
+  <h3>اشکال‌های مشاهده‌شده و اصلاح</h3>
+  <ul class="small">
+   <li>در اجرای محلی، مدیریت مالکیت فرایند shutdown watcher در PowerShell بهبود یافت و parser نسخه‌های 5.1 و 7 بررسی شد.</li>
+   <li>ارسال مجدد ضامن‌ها به یکتایی DB برخورد می‌کرد؛ حذف و درج کنترل‌شده در همان تراکنش افزوده و آزموده شد.</li>
+   <li>فایل favicon و عنوان صفحهٔ گزارش‌گر اصلاح شدند و آزمون HTTP/SEO اضافه شد.</li>
+   <li>اندازه‌گیری ایندکس کاهش زمان را ثابت نکرد؛ نتیجه با محدودیت ذکر شد و ادعای بهبود حذف شد.</li>
+   <li>رمز seed ثابت از مخزن حذف شد و مقدار از محیط با حداقل طول خوانده می‌شود.</li>
+  </ul>
+  <div class="note">محرمانه‌ها، رمز، token و دادهٔ حقیقی به prompt یا مستند عمومی اضافه نشده‌اند. خلاصهٔ مرحله‌ای در docs/ai-log.md نگهداری می‌شود؛ متن خام گفتگو جایگزین گزارش فنی نیست.</div>
+ </div>
+ <div class="footer"><span>مسئولیت تحلیل، کنترل کیفیت و امنیت بر عهدهٔ گروه است</span><span>۱۴</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>روبریک درس و برنامهٔ دفاع</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۴ · تطبیق با راهنمای استاد</div><h2>پوشش سطح پایه، میانی و پیشرفته</h2>
+  <p class="small">راهنمای درس سه سطح تجمعی تعریف می‌کند. سقف سطح پایه ۲، میانی ۴ و پیشرفته ۶ نمره است. نتیجه فقط بر اساس شاهد عملی و دفاع ارزیابی می‌شود.</p>
+  <table><thead><tr><th>سطح/معیار افزوده</th><th>پوشش در این پروژه</th><th>شاهد</th></tr></thead><tbody>
+   <tr><td>پایه · نیازمندی و مدل فرایند</td><td>FR/NFR، نقش‌ها، stories، گردش با چند وضعیت</td><td>این گزارش و docs/requirements.md</td></tr>
+   <tr><td>پایه · Frontend عملیاتی</td><td>ثبت، ورود، پیگیری، پنل کارکنان، حالت خطا و دانلود</td><td>سایت HTTPS و گردش آزموده</td></tr>
+   <tr><td>پایه · Backend و DB</td><td>FastAPI متصل به MariaDB و دادهٔ ماندگار</td><td>سناریوی آنلاین T11/T12</td></tr>
+   <tr><td>پایه · دامنه و HTTPS</td><td>دامنه و www فعال، TLS معتبر</td><td>شواهد T08</td></tr>
+   <tr><td>میانی · قواعد، فیلتر، گزارش و تاریخچه</td><td>چهار نقش، آستانه، صف، گزارشگر، پیگیری تاریخچه</td><td>API contract، آزمون نقش و workflow</td></tr>
+   <tr><td>میانی · UI، موبایل، SEO و امنیت</td><td>viewport، فوکوس، metadata، تست منفی و ورودی مخرب</td><td>گزارش موبایل و pytest</td></tr>
+   <tr><td>پیشرفته · exception، audit و integrity</td><td>درخواست اصلاح، ارجاع خودکار، rollback، FK/unique/check</td><td>آزمون state، migration و تاریخچه</td></tr>
+   <tr><td>پیشرفته · سنجش، بازیابی و استقرار</td><td>plan صف، DB backup/restore موقت و deployment docs</td><td>شواهد؛ با محدودیت backup هم‌مکان و benchmark محلی</td></tr>
+  </tbody></table>
+  <div class="grid2">
+   <div class="card"><h3>طرح ارائهٔ ۱۰ دقیقه‌ای</h3><ol class="small"><li>۲ دقیقه: مسئله، نقش و گردش</li><li>۴ دقیقه: ثبت، بررسی، تصمیم و پیگیری از حساب‌های جدا</li><li>۲ دقیقه: سه لایه، یک API، جدول و مجوز</li><li>۲ دقیقه: دامنه، تست منفی، SEO و یک اصلاح AI</li></ol></div>
+   <div class="card gold"><h3>آنچه داور باید بتواند بازبینی کند</h3><p class="small">لینک دامنه و حساب‌های آزمایشی مجاز، مخزن بی‌secret، SRS، flow و architecture، wireframe، ERD/schema/migration، API و business rules، تست و شواهد، deployment/HTTPS/backup و گزارش AI.</p></div>
+  </div>
+  <p class="tiny">این جدول تطبیق است و نمرهٔ قطعی تعیین نمی‌کند. دسترسی پنل در زمان دفاع و مدارک سهم اعضا باید توسط گروه فراهم شوند.</p>
+ </div>
+ <div class="footer"><span>مبنای روبریک: راهنمای دانشجویان درس، بخش‌های ۱۰ تا ۱۲</span><span>۱۵</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>جزئیات امتیازدهی پیشنهادی درس</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۵ · جزئیات روبریک</div><h2>توزیع امتیاز در سه سطح تجمعی</h2>
+  <p class="small">ارقام زیر عین توزیع راهنمای استاد هستند. سطح میانی همهٔ پایه را دربرمی‌گیرد و سطح پیشرفته همهٔ پایه و میانی را. نمره فقط با ارائهٔ شاهد بررسی‌پذیر محاسبه می‌شود.</p>
+  <div class="card soft" style="margin-bottom:4mm"><h3>سطح پایه · سقف ۲ نمره</h3>
+   <table><thead><tr><th>معیار</th><th>امتیاز</th><th>وضعیت آسان‌وام</th></tr></thead><tbody>
+    <tr><td>تحلیل نیازمندی و مدل فرایند</td><td>۰٫۳۵</td><td>FR/NFR، نقش‌ها، داستان‌ها و گردش وضعیت مستند است</td></tr>
+    <tr><td>Frontend عملیاتی</td><td>۰٫۳۵</td><td>ثبت، پیگیری و پنل به API آنلاین متصل است</td></tr>
+    <tr><td>Backend و کنترل قواعد</td><td>۰٫۳۵</td><td>احراز هویت، مجوزها و وضعیت در FastAPI اعمال می‌شود</td></tr>
+    <tr><td>Database و دادهٔ ماندگار</td><td>۰٫۳۵</td><td>MariaDB آنلاین، قیود رابطه‌ای و migration</td></tr>
+    <tr><td>دامنه، هاست، HTTPS و اجرای آنلاین</td><td>۰٫۳۵</td><td>ieproject.ir با TLS و سرویس‌های سرور بررسی شده</td></tr>
+    <tr><td>تست و مستندات اولیه</td><td>۰٫۲۵</td><td>۱۸ تست قبول و گزارش پروژه</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card soft" style="margin-bottom:4mm"><h3>افزودهٔ سطح میانی · حداکثر ۲ نمره</h3>
+   <table><thead><tr><th>معیار</th><th>امتیاز</th><th>وضعیت آسان‌وام</th></tr></thead><tbody>
+    <tr><td>نقش‌ها و قواعد تغییر وضعیت گسترده‌تر</td><td>۰٫۵۵</td><td>۴ نقش، ۸ وضعیت، آستانه و ارجاع خودکار</td></tr>
+    <tr><td>جست‌وجو/فیلتر و بهبود جریان کار</td><td>۰٫۴۰</td><td>فیلتر وضعیت، شناسه، صفحه‌بندی و پیگیری</td></tr>
+    <tr><td>UI، دسترس‌پذیری و سئوی عمومی</td><td>۰٫۳۵</td><td>RTL، عرض موبایل، metadata و فوکوس صفحه‌کلید</td></tr>
+    <tr><td>تست منفی و امنیت کاربردی</td><td>۰٫۴۰</td><td>مالکیت، نقش، تزریق ورودی و گذار نامجاز آزموده شد</td></tr>
+    <tr><td>گزارش تصمیم‌های فنی و استفاده از AI</td><td>۰٫۳۰</td><td>خلاصهٔ مسئله، اصلاح و نتیجه در docs/ai-log.md</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card soft"><h3>افزودهٔ سطح پیشرفته · حداکثر ۲ نمره</h3>
+   <table><thead><tr><th>معیار</th><th>امتیاز</th><th>وضعیت آسان‌وام و محدودیت</th></tr></thead><tbody>
+    <tr><td>سناریوهای استثنا و تاریخچهٔ audit</td><td>۰٫۵۰</td><td>درخواست اصلاح، ارجاع، رد و تاریخچه پیاده و آزموده شده‌اند</td></tr>
+    <tr><td>یکپارچگی DB، تراکنش و ایندکس</td><td>۰٫۴۰</td><td>قیود و تراکنش‌ها هست؛ plan بررسی شد، اما بهبود زمان ادعا نمی‌شود</td></tr>
+    <tr><td>کارایی، SEO و سنجش/عیب‌یابی</td><td>۰٫۳۵</td><td>سنجش فقط محلی و SQLite است؛ benchmark تولیدی نداریم</td></tr>
+    <tr><td>آزمون تکرارپذیر و کنترل امنیت بیشتر</td><td>۰٫۴۵</td><td>pytest و کنترل‌های نقش/مالکیت تکرارپذیرند</td></tr>
+    <tr><td>Backup/restore و استقرار قابل تکرار</td><td>۰٫۳۰</td><td>restore موقت موفق؛ backup خودکار و off-site نداریم</td></tr>
+   </tbody></table>
+  </div>
+  <p class="tiny" style="margin-top:3mm">این تطبیق برای آمادگی دفاع است و تخمین نمره نیست. ارزیابی نهایی به مدرس و کیفیت نمایش زنده بستگی دارد.</p>
+ </div>
+ <div class="footer"><span>مبنای روبریک: راهنمای دانشجویان درس، نسخهٔ ۱٫۰</span><span>۱۶</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span class="brand">آسان‌وام</span><span>تقسیم کار، تحویل و منابع</span></div>
+ <div class="body">
+  <div class="eyebrow">۱۵ · اطلاعات تکمیلی</div><h2>سهم اعضا را پیش از تحویل پر کنید</h2>
+  <p class="small">طبق پاسخ گروه، نام‌ها خالی مانده‌اند. هر عضو نام و سهم واقعی خود را وارد کند و در دفاع همان بخش را توضیح دهد.</p>
+  <table><thead><tr><th>مسئولیت</th><th>نام عضو</th><th>سهم کار</th><th>مواردی که باید ارائه کند</th></tr></thead><tbody>
+   <tr><td>پایگاه داده</td><td><span class="blank"></span></td><td><span class="blank" style="min-width:17mm"></span></td><td>ERD، schema، قیدها، migration، seed و restore آزمایشی</td></tr>
+   <tr><td>فرانت‌اند</td><td><span class="blank"></span></td><td><span class="blank" style="min-width:17mm"></span></td><td>نقشه صفحه، فرم/پرتال، اتصال API، موبایل، SEO و دسترس‌پذیری</td></tr>
+   <tr><td>بک‌اند</td><td><span class="blank"></span></td><td><span class="blank" style="min-width:17mm"></span></td><td>قرارداد API، auth، مجوز، اعتبارسنجی، state machine و آزمون</td></tr>
+  </tbody></table>
+  <div class="note">نام و سهم مشارکت در این فایل عمداً خالی است. تأیید مدرس، نام اعضا و درصد واقعی را پیش از تحویل گروه اضافه کند.</div>
+  <h3 style="margin-top:5mm">فهرست تحویل</h3>
+  <div class="grid2">
+   <div class="card soft"><p class="small"><span class="check">✓</span> دامنه و سرویس‌های آنلاین<br><span class="check">✓</span> مخزن کد بدون secret<br><span class="check">✓</span> SRS، نقش‌ها و User Story<br><span class="check">✓</span> معماری سه‌لایه و گردش وضعیت<br><span class="check">✓</span> وایرفریم و ERD</p></div>
+   <div class="card soft"><p class="small"><span class="check">✓</span> schema/migration و قرارداد API<br><span class="check">✓</span> business rules و گزارش تست<br><span class="check">✓</span> استقرار، HTTPS و backup evidence<br><span class="check">✓</span> گزارش استفاده از AI و اصلاح‌ها<br><span class="cross">تکمیل گروه</span> سهم اعضا و تحویل امن حساب آزمایشی</p></div>
+  </div>
+  <h3 style="margin-top:5mm">منابع داخلی پروژه</h3>
+  <p class="tiny">docs/requirements.md · docs/design.md · docs/business-rules.md · docs/api.md · docs/tests.md · docs/deployment.md · docs/ai-log.md · database/schema.sql · docs/evidence/</p>
+  <p class="tiny">مبنای بیرونی: «راهنمای اجرای پروژه پایانی درس مهندسی اینترنت»، نسخهٔ ۱٫۰، استاد مهدی صفرپور، فایل راهنمای دانشجویان. بندهای تحویل، امنیت، آزمون و روبریک در این گزارش به وضعیت واقعی پروژه تطبیق داده شده‌اند.</p>
+  <div class="rule"></div>
+  <p class="lead" style="font-size:11pt">آسان‌وام برای نمایش آموزشی، چرخهٔ ثبت تا پیگیری را به یک سامانهٔ واقعی متصل کرده است. ارزش دفاع در نشان دادن شواهد، مرزهای امنیت و محدودیت‌های واقعی آن است.</p>
+ </div>
+ <div class="footer"><span>پایان گزارش · تکمیل اطلاعات گروه پیش از ارائه</span><span>۱۷</span></div>
+</section>
+</body>
+</html>
