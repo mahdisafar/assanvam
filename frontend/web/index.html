@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <base href="$FLUTTER_BASE_HREF">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="دفتر اعتبار؛ سامانه ثبت، بررسی و پیگیری درخواست‌های وام">
+    <meta name="theme-color" content="#17324D">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <title>دفتر اعتبار</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; background: #F6F1E7; }
+      body { font-family: Tahoma, Arial, sans-serif; }
+      #boot-loading {
+        position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        flex-direction: column; gap: 18px; color: #17324D; background: #F6F1E7;
+      }
+      #boot-loading .mark {
+        width: 52px; height: 52px; display: grid; place-items: center;
+        border-radius: 14px; background: #C89B3C; color: #17324D; font-size: 26px; font-weight: bold;
+      }
+      #boot-loading .folio { display: flex; flex-direction: column; gap: 5px; }
+      #boot-loading .folio span { display: block; width: 24px; height: 3px; border-radius: 2px; background: #17324D; }
+      #boot-loading .folio span:last-child { width: 16px; }
+      #boot-loading .line { width: 120px; height: 3px; border-radius: 3px; background: #DDD4C4; overflow: hidden; }
+      #boot-loading .line::after {
+        content: ""; display: block; width: 45%; height: 100%; background: #167D8D;
+        animation: loading 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes loading { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+      @media (prefers-reduced-motion: reduce) { #boot-loading .line::after { animation: none; width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loading" role="status" aria-live="polite">
+      <div class="folio" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>در حال آماده‌سازی دفتر اعتبار…</div>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <script src="flutter_bootstrap.js" async></script>
+  </body>
+</html>

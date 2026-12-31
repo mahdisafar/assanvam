@@ -1,0 +1,40 @@
+# بررسی‌های تکمیلی نهایی
+
+تاریخ اجرا: ۲۰۲۶-۱۲-۱۹، Windows، پس از آخرین تغییر کد.
+
+```text
+node --check public/portal.js
+PASS
+
+python -m compileall -q backend/app backend/tests database/seed.py
+PASS
+
+PowerShell AST parse: run-system.ps1
+PASS
+PowerShell AST parse: run.ps1
+PASS
+PowerShell AST parse: stop-system-on-close.ps1
+PASS
+
+Isolated shutdown-monitor launch (PowerShell 7): watcher stayed alive
+PASS; stopped the diagnostic watcher by its exact PID
+Isolated shutdown-monitor launch (Windows PowerShell): watcher stayed alive
+PASS; stopped the diagnostic watcher by its exact PID
+
+python -m alembic -c alembic.ini heads
+0002_integrity_and_queue_indexes (head)
+```
+
+در helper محلی مرورگر، `/api/health` و ورود حساب ساختگی نیز پاسخ معتبر داشتند. این helper روی پورت ۸۰۰۱ و SQLite موقت اجرا شد؛ سرویس متوقف شده و پورت‌های ۸۰۰۱ و ۵۵۰۱ listener ندارند.
+
+این بررسی‌های اولیه اتصال MySQL، خواندن `.env`، اجرای migration روی MySQL یا اجرای `run-system.bat` را شامل نمی‌شدند. آزمون همان روز ۱۵ قبول، صفر ناموفق و یک هشدار deprecation داشت.
+
+## تکرار آزمون و بررسی امنیت seed
+
+تاریخ اجرا: ۲۰۲۷-۰۱-۰۱، Windows.
+
+- pytest پس از افزودن آزمون‌های امنیت seed: ۱۸ قبول، صفر ناموفق و یک هشدار deprecation؛ خروجی در `pytest.txt` است.
+- `compileall` برای برنامه، آزمون‌ها و seed: موفق.
+- `node --check public/portal.js`: موفق.
+- حساب تازه بدون `SEED_PASSWORD` ساخته نمی‌شود؛ رمز seed کمتر از ۱۶ نویسه رد می‌شود؛ اجرای مجدد seed رمز حساب موجود را عوض نمی‌کند.
+- ورود HTTPS با هر پنج حساب ساختگی آنلاین و نقش مورد انتظار: موفق. رمزها در این سند ثبت نشده‌اند.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="نشان دفتر اعتبار">
+  <rect width="512" height="512" rx="112" fill="#17324D"/>
+  <rect x="84" y="72" width="344" height="368" rx="28" fill="#F6F1E7"/>
+  <rect x="84" y="72" width="22" height="368" rx="11" fill="#C89B3C"/>
+  <g fill="none" stroke="#17324D" stroke-width="22" stroke-linecap="round">
+    <path d="M156 164h198M156 242h198M156 320h132"/>
+  </g>
+  <circle cx="354" cy="356" r="42" fill="#167D8D"/>
+  <path d="M334 356l14 14 28-32" fill="none" stroke="#F6F1E7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

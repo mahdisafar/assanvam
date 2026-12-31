@@ -1,0 +1,23 @@
+name: hezari_loan_office
+description: سامانه وب مدیریت درخواست‌های وام و بررسی اعتبار
+publish_to: "none"
+version: 1.0.2+3
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.2
+  intl: ^0.20.2
+  google_fonts: ^6.2.1
+  flutter_secure_storage: ^9.2.4 # On web, this uses browser WebCrypto/localStorage-backed secure storage.
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

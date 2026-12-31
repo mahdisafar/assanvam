@@ -1,0 +1,54 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+frontend/build/
+/public/app/
+**/ephemeral/
+*.iml
+.idea/
+.vscode/
+
+# Database and logs
+*.sql.bak
+*.sql.gz
+*.log
+.run-logs/
+
+# Generated installers, deployment bundles, analysis output, and temporary work
+/dist/
+/output/
+/graphify-out/
+/tmp/
+/ieproject-vps.zip
+/presentation/
+/internet_engineering_student_guide_fa*.pdf
+/AGENTS.md
+/.graphifyignore
+/PROJECT_CONTEXT.md
+/TODO.md
+/DECISIONS.md
+docs/AGENT-*.md
+docs/SupplyChain-*
+docs/supply-chain-*
+docs/UCD*.jpg
+*.vpp.bak_*
+
+# Operating systems
+.DS_Store
+Thumbs.db

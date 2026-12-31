@@ -1,0 +1,8 @@
+اجرای محلی:
+
+```text
+alembic heads
+0002_integrity_and_queue_indexes (head)
+```
+
+این فرمان فقط زنجیرهٔ revisionها را نمایش داد و به پایگاه داده وصل نشد. اجرای خود migration در آزمون افزایشی روی SQLite آزمایشی بررسی شده است؛ MySQL پروژه در این کار migrate نشد.

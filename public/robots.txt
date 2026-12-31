@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /api/
+Disallow: /app/
+Disallow: /login
+Disallow: /register
+Disallow: /dashboard
+Disallow: /loans/
+
+Sitemap: https://ieproject.ir/sitemap.xml
